@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Expense Tracker</title>
+    </head>
+    <body>
+        <h2>Welcome to Expense Tracker!!</h2>
+        <button id="begin-btn" onclick="begin()">Begin!!</button>
+    </body>
+    <script>
+        var total_items = []
+        var total_value = []
+        
+        function begin(){
+            document.getElementById("begin-btn").style.color = 'red'
+            var value_num = parseInt(input("How many items do you have to track?"))
+            for (i=0; i<=value_num;i++){
+                var item = input("Enter item" + " " + i + " (NAME)")
+                total_items.push(item)
+                var value = parseInt(input("Enter item" + " " + i + " (VALUE)"))
+                total_value.push(value)
+                var h1_item_value = document.createElement("h1").setAttribute("id","write_x")
+                document.getElementById("write_x").innerHTML = item + "                  " + "$" + value
+            }
+            document.getElementById("begin-btn").style.display = 'none'   
+                     
+        }
+    </script>
+</html>
