@@ -1,9 +1,12 @@
 const express = require("express")
+const path = require("path")
 const port_num = 80
 const app = express()
 app.use(express.text())
 app.get("/",function(request,response){
-    response.sendFile("C:/Users/DukeV-Intel-8826/OneDrive/Desktop/Duke Personalized Class/Dukes Backend Class/Expense_Tracker/index.html")
+    // console.log(__dirname)
+    // console.log(path.join(__dirname,"index.html"))
+    response.sendFile(path.join(__dirname,"index.html"))
 })
 
 app.listen(port_num,function(){

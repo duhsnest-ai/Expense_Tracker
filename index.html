@@ -1,32 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-    <head>
-        <title>Expense Tracker</title>
-    </head>
-    <body>
-        <h2>Welcome to Expense Tracker!!</h2>
-        <button id="begin-btn" onclick="begin()">Begin!!</button>
-    </body>
-    <script>
-        var total_items = []
-        var total_value = []
-        
-        function begin(){
-            document.getElementById("begin-btn").style.color = 'red'
-            var value_num = parseInt(prompt("How many items do you have to track?"))
-            for (i=0; i<=value_num-1;i++){
-                var item = prompt("Enter item" + " " + i + " (NAME)")
-                total_items.push(item)
-                var value = parseInt(prompt("Enter item" + " " + i + " (VALUE)"))
-                total_value.push(value)
-                var h1_item_value = document.createElement("h1")
-                h1_item_value.setAttribute("id","write_x")
-                document.body.appendChild(h1_item_value)
-                var before = document.getElementById("write_x").innerHTML
-                document.getElementById("write_x").innerHTML = before + "<br>" + item + "                  " + "$" + value
-            }
-            document.getElementById("begin-btn").style.display = 'none'   
-                     
-        }
-    </script>
+  <head>
+    <title>Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Honk:MORF@15&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Pixelify+Sans:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add_box"
+    />
+    <style>
+      body {
+        font-family: "Roboto";
+      }
+      #add_item{
+        font-size: 40px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <h2>Welcome to Expense Tracker!!</h2>
+      <!-- <button id="begin-btn" onclick="begin()">Begin!!</button> -->
+      <input type="datetime-local" name="" id="" />
+      <br><br>
+      <span id="add_item" class="material-symbols-outlined"> add_box </span>
+    </center>
+  </body>
+  <script>
+    // var total_items = []
+    // var total_value = []
+
+    // function begin(){
+    //     document.getElementById("begin-btn").style.color = 'red'
+    //     var value_num = parseInt(prompt("How many items do you have to track?"))
+    //     for (i=0; i<=value_num-1;i++){
+    //         var item = prompt("Enter item" + " " + i + " (NAME)")
+    //         total_items.push(item)
+    //         var value = parseInt(prompt("Enter item" + " " + i + " (VALUE)"))
+    //         total_value.push(value)
+    //         var h1_item_value = document.createElement("h1")
+    //         h1_item_value.setAttribute("id","write_x")
+    //         document.body.appendChild(h1_item_value)
+    //         var before = document.getElementById("write_x").innerHTML
+    //         document.getElementById("write_x").innerHTML = before + "<br>" + item + "                  " + "$" + value
+    //     }
+    //     document.getElementById("begin-btn").style.display = 'none'
+
+    // }
+  </script>
 </html>
