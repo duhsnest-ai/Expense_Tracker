@@ -13,14 +13,17 @@
         
         function begin(){
             document.getElementById("begin-btn").style.color = 'red'
-            var value_num = parseInt(input("How many items do you have to track?"))
-            for (i=0; i<=value_num;i++){
-                var item = input("Enter item" + " " + i + " (NAME)")
+            var value_num = parseInt(prompt("How many items do you have to track?"))
+            for (i=0; i<=value_num-1;i++){
+                var item = prompt("Enter item" + " " + i + " (NAME)")
                 total_items.push(item)
-                var value = parseInt(input("Enter item" + " " + i + " (VALUE)"))
+                var value = parseInt(prompt("Enter item" + " " + i + " (VALUE)"))
                 total_value.push(value)
-                var h1_item_value = document.createElement("h1").setAttribute("id","write_x")
-                document.getElementById("write_x").innerHTML = item + "                  " + "$" + value
+                var h1_item_value = document.createElement("h1")
+                h1_item_value.setAttribute("id","write_x")
+                document.body.appendChild(h1_item_value)
+                var before = document.getElementById("write_x").innerHTML
+                document.getElementById("write_x").innerHTML = before + "<br>" + item + "                  " + "$" + value
             }
             document.getElementById("begin-btn").style.display = 'none'   
                      
