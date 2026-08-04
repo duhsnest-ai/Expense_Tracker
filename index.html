@@ -20,16 +20,19 @@
         font-size: 40px;
         cursor: pointer;
       }
+      input{
+        width: 250px;
+      }
     </style>
   </head>
   <body>
-    <center>
+    <center id="container">
       <h2>Welcome to Expense Tracker!!</h2>
       <!-- <button id="begin-btn" onclick="begin()">Begin!!</button> -->
       <input type="datetime-local" name="" id="" />
       <br><br>
       <span id="add_item" class="material-symbols-outlined" onclick="create()"> add_box </span>
-      
+      <br><br>
       
     </center>
   </body>
@@ -41,24 +44,24 @@
 
     function create(){
       box = document.createElement("input")
-      box.setAtrribute("id","object")
-      box.setAtrribute("placeholder","Enter object to add!")
+      box.setAttribute("id","object")
+      box.setAttribute("placeholder","Enter object to add!")
       box.onchange = function(){
        object = document.getElementById("object").value
        total_items.push(object)
        document.getElementById("object").style.visibility = 'hidden'
       }
-      document.appendChild(box)
+      document.getElementById("container").appendChild(box)
 
       box2 = document.createElement("input")
-      box2.setAtrribute("id","value")
-      box2.setAtrribute("placeholder","Enter amount of money to add for" + " " + object + "!!!")
+      box2.setAttribute("id","value")
+      box2.setAttribute("placeholder","Enter amount of money" + "!!!")
       box2.onchange = function(){
        object2 = document.getElementById("value").value
        total_value.push(object2)
-       document.getElementById("object").style.visibility = 'hidden'
+       document.getElementById("value").style.visibility = 'hidden'
       }
-      document.appendChild(box)
+      document.getElementById("container").appendChild(box2)
     }
 
     // function begin(){
