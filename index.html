@@ -21,7 +21,31 @@
         cursor: pointer;
       }
       input{
+        border-radius: 8px;
         width: 250px;
+        height: 30px;
+        font-family: "Roboto";
+        font-size: larger;
+        padding: 10px;
+        margin: 10px;
+      }
+      button {
+        border-radius: 8px;
+        background-color: rgb(0, 98, 255);
+        height: 50px;
+        width: 200px;
+        color: aliceblue;
+        font-size: larger;
+        font-weight: bolder;
+        cursor: pointer;
+        margin: 20px;
+      }
+      #expense_viewer{
+        display: inline-block;
+        min-width: 600px;
+        min-height: 500px;
+        border-radius: 8px;
+        border: 1px solid black;
       }
     </style>
   </head>
@@ -31,38 +55,44 @@
       <!-- <button id="begin-btn" onclick="begin()">Begin!!</button> -->
       <input type="datetime-local" name="" id="" />
       <br><br>
-      <span id="add_item" class="material-symbols-outlined" onclick="create()"> add_box </span>
+      <!-- <span id="add_item" class="material-symbols-outlined" onclick="create()"> add_box </span> -->
       <br><br>
-      
+      <input id="object" type="text" placeholder="Enter object to add">
+      <input id="value" type="text" placeholder="Enter amount of money">
+    </center>
+    <center>
+      <button>Save</button>
+      <button>Ultimate Total</button>
+      <br>
+      <br>
+      <div id="expense_viewer"></div>
     </center>
   </body>
   <script>
-    var object = ""
-    var object2 = ""
-    var total_items = []
-    var total_value = []
+    // var object = ""
+    // var object2 = ""
+    // var total_items = []
+    // var total_value = []
 
-    function create(){
-      box = document.createElement("input")
-      box.setAttribute("id","object")
-      box.setAttribute("placeholder","Enter object to add!")
-      box.onchange = function(){
-       object = document.getElementById("object").value
-       total_items.push(object)
-       document.getElementById("object").style.visibility = 'hidden'
-      }
-      document.getElementById("container").appendChild(box)
+    // function create(){
+    //   box = document.createElement("input")
+    //   box.setAttribute("id","object")
+    //   box.setAttribute("placeholder",)
+    //   box.onchange = function(){
+    //    object = document.getElementById("object").value
+    //    total_items.push(object)
+    //   }
+    //   document.getElementById("container").appendChild(box)
 
-      box2 = document.createElement("input")
-      box2.setAttribute("id","value")
-      box2.setAttribute("placeholder","Enter amount of money" + "!!!")
-      box2.onchange = function(){
-       object2 = document.getElementById("value").value
-       total_value.push(object2)
-       document.getElementById("value").style.visibility = 'hidden'
-      }
-      document.getElementById("container").appendChild(box2)
-    }
+    //   box2 = document.createElement("input")
+    //   box2.setAttribute("id","value")
+    //   box2.setAttribute("placeholder","Enter amount of money" + "!!!")
+    //   box2.onchange = function(){
+    //    object2 = document.getElementById("value").value
+    //    total_value.push(object2)
+    //   }
+    //   document.getElementById("container").appendChild(box2)
+    // }
 
     // function begin(){
     //     document.getElementById("begin-btn").style.color = 'red'
