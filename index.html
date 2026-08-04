@@ -28,12 +28,38 @@
       <!-- <button id="begin-btn" onclick="begin()">Begin!!</button> -->
       <input type="datetime-local" name="" id="" />
       <br><br>
-      <span id="add_item" class="material-symbols-outlined"> add_box </span>
+      <span id="add_item" class="material-symbols-outlined" onclick="create()"> add_box </span>
+      
+      
     </center>
   </body>
   <script>
-    // var total_items = []
-    // var total_value = []
+    var object = ""
+    var object2 = ""
+    var total_items = []
+    var total_value = []
+
+    function create(){
+      box = document.createElement("input")
+      box.setAtrribute("id","object")
+      box.setAtrribute("placeholder","Enter object to add!")
+      box.onchange = function(){
+       object = document.getElementById("object").value
+       total_items.push(object)
+       document.getElementById("object").style.visibility = 'hidden'
+      }
+      document.appendChild(box)
+
+      box2 = document.createElement("input")
+      box2.setAtrribute("id","value")
+      box2.setAtrribute("placeholder","Enter amount of money to add for" + " " + object + "!!!")
+      box2.onchange = function(){
+       object2 = document.getElementById("value").value
+       total_value.push(object2)
+       document.getElementById("object").style.visibility = 'hidden'
+      }
+      document.appendChild(box)
+    }
 
     // function begin(){
     //     document.getElementById("begin-btn").style.color = 'red'
