@@ -6,9 +6,15 @@ app.use(express.text())
 app.get("/",function(request,response){
     // console.log(__dirname)
     // console.log(path.join(__dirname,"index.html"))
-    response.sendFile(path.join(__dirname,"index.html"))
+    response.sendFile(path.join(__dirname,"landing.html"))
 })
 
+app.get("/expense",
+    function(request,response){
+    response.sendFile(path.join(__dirname,"index.html"))
+}
+)
+
 app.listen(port_num,function(){
-    console.log("STARTED SERVER")
+    console.log("Started Server")
 })
