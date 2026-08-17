@@ -103,10 +103,8 @@
     if (username == " " || username == ""  || username.length == 1 || password == " " || password == ""  || password.length == 1){
       alert("Username/Password must be more than 1 character and not a space or empty!!")
     } else {
-      var response = await fetch("/expense?username=" + username + "&" + "password=" + password)
-      var newt = await response.text()
-      alert(newt)}
-  }
+      window.location.href = "/expense?username=" + username + "&password=" + password
+  }}
 
 </script>
 </html>
