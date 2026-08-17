@@ -53,11 +53,60 @@
 </head>
 <body>
 <center>
-    Username <input type="text">
-    Password <input type="password">
+    Username <input type="text" id="username">
+    Password <input type="password" id="password">
     <br><br>
-    <button>Sign Up</button>
-    <button>Sign In</button>
+    <button onclick="signUp()">Sign Up</button>
+    <button onclick="signIn()">Sign In</button>
 </center>
 </body>
+<script>
+  async function signUp(){
+    var username = document.getElementById("username").value
+    var password = document.getElementById("password").value
+
+    if (username == " " || username == ""  || username.length == 1 || password == " " || password == ""  || password.length == 1){
+      alert("Username/Password must be more than 1 character and not a space or empty!!")
+    } else {
+      var jsonData = {
+                    "user" : username,
+                    "pass" : password
+                   }
+      var response = await fetch("/signUp",
+                    {
+                     "method": 'POST',
+                     "headers":
+                     {
+                        "Content-Type":"application/json",
+                     },
+                      "body": JSON.stringify(jsonData)
+                    })
+      var response2 = await response.text()
+      if (response2 == "C3"){
+        alert("You now have your account!!")
+        window.location.href = "/expense?username=" + username + "&password=" + password
+        
+      } else if (response2 == "C2"){
+        alert("You already have an account with us under that same username/password.")
+      }
+      else {
+        alert("Sign Up failed. Please try again now or at a later time!!")
+      }
+
+    }
+  }
+
+  async function signIn(){
+    var username = document.getElementById("username").value
+    var password = document.getElementById("password").value
+
+    if (username == " " || username == ""  || username.length == 1 || password == " " || password == ""  || password.length == 1){
+      alert("Username/Password must be more than 1 character and not a space or empty!!")
+    } else {
+      var response = await fetch("/expense?username=" + username + "&" + "password=" + password)
+      var newt = await response.text()
+      alert(newt)}
+  }
+
+</script>
 </html>
