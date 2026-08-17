@@ -1,6 +1,7 @@
 const express = require("express")
 const path = require("path")
 const fs = require("fs")
+const cookieParser = require("cookie-parser")
 
 const usersDbPath = "DB.json"
 const port_num = 81
@@ -8,10 +9,32 @@ const app = express()
 
 
 app.use(express.json())
+app.use(cookieParser())
+
 app.get("/",function(request,response){
     // console.log(__dirname)
     // console.log(path.join(__dirname,"index.html"))
     response.sendFile(path.join(__dirname,"landing.html"))
+})
+
+app.post("/signIn", function(request, response){
+    var username = request.body.user
+    var password = request.body.pass
+    response.cookie("username", username)
+    response.cookie("password", password)
+    var usersFile = fs.readFileSync(usersDbPath,"utf-8")
+    var usersObject = JSON.parse(usersFile)
+    var found = false
+    if(username in usersObject){       
+        var passwordFromDB = usersObject[username]
+        if (passwordFromDB == password){
+            found = true
+            response.send("Successfully logged in")
+        }
+    }
+    if(found == false){
+        response.send("Username or the password did not match")
+    }
 })
 
 app.post("/signUp", function(request, response){
@@ -42,8 +65,8 @@ app.post("/signUp", function(request, response){
 
 
 app.get("/expense", function(request, response, next){
-        var username = request.query.username
-        var password = request.query.password
+        var username = request.cookies.username
+        var password = request.cookies.password
         console.log(username)
         console.log(password)
         //we need to check if this username and password is already there in the Database.

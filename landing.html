@@ -99,11 +99,30 @@
   async function signIn(){
     var username = document.getElementById("username").value
     var password = document.getElementById("password").value
-
+    var jsonData = {
+                    "user" : username,
+                    "pass" : password
+                   }
+      var response = await fetch("/signIn",
+                    {
+                     "method": 'POST',
+                     "headers":
+                     {
+                        "Content-Type":"application/json",
+                     },
+                      "body": JSON.stringify(jsonData)
+                    })
+      var response2 = await response.text()
     if (username == " " || username == ""  || username.length == 1 || password == " " || password == ""  || password.length == 1){
       alert("Username/Password must be more than 1 character and not a space or empty!!")
     } else {
-      window.location.href = "/expense?username=" + username + "&password=" + password
+      if(response2 == "Successfully logged in"){
+        // window.location.href = "/expense?username=" + username + "&password=" + password
+        window.location.href = "/expense"
+      }
+      else{
+        alert(response2)
+      }
   }}
 
 </script>
